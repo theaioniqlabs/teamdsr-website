@@ -89,7 +89,12 @@
   --container-max: 1200px;
   --grid-columns: 12;
   --grid-gutter: 1rem;
-  --page-inline: clamp(1rem, 4vw, 2rem);
+  --page-inline: clamp(1.25rem, 5vw, 2rem);
+  --page-rail: min(calc(100% - 2 * var(--page-inline)), var(--container-content));
+  --page-block-start: var(--space-5);
+  --page-block-end: var(--space-7);
+  --page-rule-gap: var(--space-4);
+  --page-banner-follow: var(--space-4);
   --header-height: 84px;
   --breakpoint-desktop: 1024px;
 
@@ -99,4 +104,22 @@
   --z-mobile: 120;
   --z-search: 130;
   --z-skip: 200;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --page-block-start: var(--space-6);
+    --page-block-end: var(--space-9);
+    --page-rule-gap: var(--space-5);
+    --page-banner-follow: var(--space-5);
+  }
+}
+
+@media (min-width: 900px) {
+  :root {
+    --page-block-start: var(--space-7);
+    --page-block-end: var(--space-10);
+    --page-rule-gap: var(--space-6);
+    --page-banner-follow: var(--space-6);
+  }
 }

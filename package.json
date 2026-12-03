@@ -5,7 +5,10 @@
   "type": "module",
   "description": "TEAM DSR Executorrs LLP corporate website",
   "scripts": {
-    "dev": "npx serve . --listen 8080 --no-port-switching",
+    "dev": "vite --port 8080 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --port 8080 --strictPort",
+    "dev:static": "npx serve . --listen 8080 --no-port-switching",
     "fonts:sync": "node scripts/sync-fonts.js",
     "review:ui": "npx 21st review index.html about contact --json",
     "21st:whoami": "npx 21st whoami"
@@ -13,10 +16,24 @@
   "dependencies": {
     "@fontsource/dm-sans": "^5.3.0",
     "@fontsource/syne": "^5.3.0",
-    "lucide": "^1.52.0"
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "gsap": "^3.15.0",
+    "lucide": "^1.52.0",
+    "lucide-react": "^1.61.0",
+    "motion": "^14.6.0",
+    "radix-ui": "^1.8.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-use-measure": "^2.1.7",
+    "tailwind-merge": "^3.7.0"
   },
   "devDependencies": {
     "@21st-dev/cli": "^1.17.1",
-    "serve": "^14.2.6"
+    "@tailwindcss/vite": "^4.3.3",
+    "@vitejs/plugin-react": "^6.1.2",
+    "serve": "^14.2.6",
+    "tailwindcss": "^4.3.3",
+    "vite": "^8.3.5"
   }
 }

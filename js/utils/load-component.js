@@ -22,7 +22,7 @@ export function loadStylesheet(href) {
  * @returns {Promise<HTMLElement>}
  */
 export async function loadHTML(url, mount) {
-  const response = await fetch(url);
+  const response = await fetch(url, { cache: "no-store" });
   if (!response.ok) {
     throw new Error(`Failed to load component: ${url} (${response.status})`);
   }

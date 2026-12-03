@@ -8,6 +8,10 @@ export const expansionIntro = {
   title: ["Our", "Expansion"],
   body: "TEAM DSR has delivered work across multiple cities in India and abroad, supporting projects in exhibitions, events, and related execution environments. Our footprint reflects both operational reach and the ability to handle diverse formats and locations.",
   punch: ["Across India.", "Across the Globe."],
+  banner: {
+    eyebrow: "Our Expansion",
+    title: "Across India. Across the Globe.",
+  },
 };
 
 /** All PDF national cities with real coordinates. */

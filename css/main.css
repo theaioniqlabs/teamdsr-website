@@ -4,6 +4,8 @@
 @import url("./shared/modules.css");
 @import url("./shared/motion.css");
 @import url("./shared/grid.css");
+@import url("./shared/page-banner.css");
+@import url("./shared/page-shell.css");
 
 body {
   font-family: var(--font-sans);
@@ -48,6 +50,7 @@ body.is-locked {
   position: sticky;
   top: 0;
   z-index: var(--z-header);
+  overflow: visible;
 }
 
 #site-main {
@@ -65,7 +68,10 @@ body.is-locked {
 .page-expo-erp #site-main,
 .page-vrms #site-main,
 .page-expansion #site-main,
-.page-solutions #site-main {
+.page-values #site-main,
+.page-solutions #site-main,
+.page-clients #site-main,
+.page-portfolio #site-main {
   max-width: none;
   margin-inline: 0;
   padding: 0;

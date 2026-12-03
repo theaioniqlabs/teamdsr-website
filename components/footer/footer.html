@@ -1,43 +1,52 @@
 <footer class="site-footer" data-footer>
   <div class="site-footer__accent" aria-hidden="true"></div>
 
+  <section class="site-footer__invite" id="contact-cta" aria-labelledby="footer-invite-title">
+    <img
+      class="site-footer__blob"
+      data-site-asset="assets/img/home/shape-20.svg"
+      alt=""
+      width="90"
+      height="220"
+      aria-hidden="true"
+    />
+    <div class="site-footer__invite-inner">
+      <div class="site-footer__invite-copy">
+        <span class="site-footer__eyebrow">Let’s plan what’s next</span>
+        <h2 id="footer-invite-title" class="site-footer__invite-title">
+          Planning an exhibition or event? Let’s talk.
+        </h2>
+        <p class="site-footer__invite-text">
+          Tell us what you’re organising, what you need, and where you need support.
+        </p>
+      </div>
+      <div class="site-footer__invite-actions">
+        <a class="site-footer__cta" data-footer-cta href="/contact">Discuss Your Project</a>
+        <a class="site-footer__cta site-footer__cta--ghost" data-footer-demo href="/contact?intent=demo">
+          Book a Product Demo
+        </a>
+      </div>
+    </div>
+  </section>
+
   <div class="site-footer__inner">
     <div class="site-footer__brand">
       <a class="site-footer__logo" href="/" aria-label="Team DSR home">
-        <img
-          data-site-asset="assets/logo/TD-Logo.png"
-          alt="Team DSR"
-          width="140"
-          height="48"
-          decoding="async"
-        />
+        <img data-site-asset="assets/logo/TD-Logo.png" alt="Team DSR" width="160" height="40" />
       </a>
       <p class="site-footer__tagline" data-footer-tagline></p>
-      <a class="site-footer__cta" href="/contact" data-footer-cta>Contact</a>
-      <ul class="site-footer__icons" data-footer-icons aria-label="Contact channels">
-        <!-- Populated by footer.js -->
-      </ul>
     </div>
 
-    <nav class="site-footer__sitemap" aria-label="Footer" data-footer-sitemap>
-      <!-- Populated by footer.js -->
-    </nav>
+    <nav class="site-footer__sitemap" data-footer-sitemap aria-label="Sitemap"></nav>
 
     <div class="site-footer__aside">
-      <div class="site-footer__contact" data-footer-contact>
-        <!-- Populated by footer.js -->
-      </div>
-      <div class="site-footer__offices">
-        <h2 class="site-footer__heading">Reach</h2>
-        <p class="site-footer__reach" data-footer-reach></p>
-      </div>
+      <div class="site-footer__contact" data-footer-contact></div>
+      <p class="site-footer__reach" data-footer-reach></p>
     </div>
   </div>
 
   <div class="site-footer__bar">
     <p class="site-footer__copy" data-footer-copy></p>
-    <p class="site-footer__pillars" aria-hidden="true">
-      Exhibitions · Events · Technology
-    </p>
+    <p class="site-footer__pillars">Exhibitions · Events · Technology</p>
   </div>
 </footer>

@@ -179,7 +179,8 @@
 }
 
 /* Stub nav labels */
-.mega-menu__link--stub,
+.mega-menu__card--stub,
+.mega-menu__featured--stub,
 .mobile-menu__child-link--stub,
 .site-footer__link--stub {
   cursor: default;
@@ -187,7 +188,9 @@
   pointer-events: none;
 }
 
-.mega-menu__link--stub:hover,
+.mega-menu__card--stub:hover,
 .mobile-menu__child-link--stub:hover {
   background: transparent;
+  transform: none;
+  box-shadow: none;
 }

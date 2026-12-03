@@ -1,10 +1,12 @@
 import {
+  expansionIntro,
   nationalCities,
   globalRegions,
   getGlobalCities,
 } from "../data/expansion.js";
 import { resolveSitePath } from "../utils/site-root.js";
 import { initReveal } from "../utils/reveal.js";
+import { mountPageBanner } from "../utils/page-banner.js";
 
 function escapeHtml(value) {
   return String(value)
@@ -281,6 +283,8 @@ async function initWorldMap(page, markerByCity) {
 async function initExpansion() {
   const page = document.querySelector(".exp-page");
   if (!page) return;
+
+  mountPageBanner(page, expansionIntro.banner);
 
   const nationalCount = page.querySelector("[data-exp-national-count]");
   const globalCount = page.querySelector("[data-exp-global-count]");

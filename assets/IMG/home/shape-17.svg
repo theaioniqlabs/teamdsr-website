@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 92.58 57.78">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #dfdfdf;
+      }
+    </style>
+  </defs>
+  <g id="Layer_1-2" data-name="Layer 1">
+    <path class="cls-1" d="M0,0h78.49C86.27,0,92.58,6.31,92.58,14.09v43.68H14.8c-8.17,0-14.8-6.63-14.8-14.8V0h0Z" transform="translate(92.58 57.78) rotate(-180)"/>
+  </g>
+</svg>

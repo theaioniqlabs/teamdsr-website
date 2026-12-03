@@ -1,4 +1,9 @@
 import { contactInfo } from "./navigation.js";
+import {
+  nationalCities,
+  globalRegions,
+  getGlobalCities,
+} from "./expansion.js";
 
 export { contactInfo };
 
@@ -11,6 +16,10 @@ export const homeBanner = {
       eyebrow: "TEAM DSR Executorrs LLP",
       title: "Exhibitions. Events. Technology.",
       text: "Corporate execution with interactive systems — from planning to show day.",
+      points: [
+        { label: "Planning", icon: "clipboard" },
+        { label: "Show day", icon: "calendar" },
+      ],
     },
     {
       id: "systems",
@@ -18,61 +27,366 @@ export const homeBanner = {
       eyebrow: "Systems",
       title: "Expo ERP + VRMS",
       text: "Visibility, speed, and control across exhibition operations and visitor flow.",
+      points: [
+        { label: "Visibility", icon: "chart" },
+        { label: "Speed", icon: "workflow" },
+        { label: "Control", icon: "gear" },
+      ],
+    },
+    {
+      id: "floor",
+      tone: "photo",
+      eyebrow: "Exhibitions",
+      title: "On-ground delivery that holds the floor together.",
+      text: "Trade shows and events delivered with the same structured approach — attract exhibitors, engage attendees, and support execution.",
+      image: "assets/img/home/booth.png",
+      imageAlt:
+        "TEAM DSR exhibition booth on a trade-show floor, with visitors at the counter and the brand lockup behind the desk",
+      points: [
+        { label: "Exhibitors", icon: "booth" },
+        { label: "Attendees", icon: "users" },
+        { label: "Execution", icon: "shield" },
+      ],
+    },
+  ],
+};
+
+export const homeHero = {
+  kicker: "Exhibitions, events, and technology",
+  titleLead: "Your event,",
+  titleAccent: "run as planned",
+  text: "Planning, registration, and the floor — handled together, from first brief to show day.",
+  image: "assets/img/home/tech-showcase.png",
+  imageAlt:
+    "TEAM DSR registration kit: kiosk, roll-up, tablet, laptop, phone, visitor and exhibitor badges, scanner, and staff badge printer",
+  primaryCta: { label: "Book a Demo", href: "/contact?intent=demo" },
+  logos: [
+    "Expo ERP",
+    "VRMS",
+    "Exhibitions",
+    "Events",
+    "Display Rentals",
+    "IT Services",
+    "Branding",
+    "Registration",
+  ],
+};
+
+export const homeAbout = {
+  kicker: "About us",
+  title: "More than just a team. We are a system of execution.",
+  text: "We combine planning, execution, systems, and client support. From concept to delivery, the focus remains on solutions that reduce complexity and improve results.",
+  href: "/about",
+  cta: "Overview",
+  pillars: [
+    { label: "Planning", icon: "clipboard" },
+    { label: "Execution", icon: "gear" },
+    { label: "Systems", icon: "cpu" },
+    { label: "Support", icon: "users" },
+  ],
+  values: [
+    {
+      label: "Collaborative",
+      icon: "users",
+      text: "Planning and client support together.",
+      image: "assets/img/home/booth.png",
+      imageAlt:
+        "TEAM DSR exhibition booth on a trade-show floor, with visitors at the counter",
+    },
+    {
+      label: "Organized",
+      icon: "organized",
+      text: "Execution that reduces complexity.",
+      image: "assets/img/home/expo-erp-laptop.png",
+      imageAlt: "Stylized laptop showing a TEAM DSR exhibition operations dashboard",
+    },
+    {
+      label: "Reliable",
+      icon: "shield",
+      text: "Delivery you can depend on.",
+      image: "assets/img/home/vrms.png",
+      imageAlt: "TEAM DSR visitor registration kiosk and VRMS on-site capabilities",
     },
   ],
 };
 
 export const homeSolutions = [
   {
-    title: "Exhibitions & Events",
-    text: "Trade shows and on-ground delivery with attention to detail.",
-    href: "/solutions/exhibitions-events",
-    icon: "booth",
-    cut: "tr",
-    featured: true,
-  },
-  {
-    title: "Pre-Event Administration",
-    text: "Operations before show day — setup, data, and coordination.",
+    id: "pre-event",
+    strip: "Pre-Event",
+    title: "Pre-Event",
     href: "/solutions/pre-event-administration",
+    cta: "Explore",
     icon: "clipboard",
-    cut: "bl",
+    cut: "tr",
+    points: [
+      { label: "Exhibitors", icon: "users" },
+      { label: "Stalls", icon: "grid" },
+      { label: "Vendors", icon: "file" },
+      { label: "Finance", icon: "wallet" },
+    ],
   },
   {
-    title: "Display Rental Solution",
-    text: "Screens, AV, and technical setup that stay reliable.",
-    href: "/solutions/display-rental",
+    id: "exhibitions",
+    strip: "Exhibitions",
+    title: "Exhibitions",
+    href: "/solutions/exhibitions-events",
+    cta: "Explore",
+    icon: "booth",
+    cut: "bl",
+    featured: true,
+    image: "assets/img/home/booth.png",
+    imageAlt:
+      "TEAM DSR exhibition booth on a trade-show floor, with visitors at the counter",
+    imageFit: "cover",
+    points: [
+      { label: "Planning", icon: "clipboard" },
+      { label: "Layout", icon: "grid" },
+      { label: "Production", icon: "gear" },
+      { label: "On-site", icon: "shield" },
+    ],
+  },
+  {
+    id: "event-technology",
+    strip: "Event Technology",
+    title: "Event Technology",
+    href: "#systems",
+    cta: "Explore",
     icon: "monitor",
     cut: "tr",
+    image: "assets/img/home/tech-showcase.png",
+    imageAlt:
+      "TEAM DSR registration kit: kiosk, roll-up, tablet, laptop, phone, visitor and exhibitor badges, scanner, and staff badge printer",
+    imageFit: "contain",
+    points: [
+      { label: "Expo ERP", icon: "cpu" },
+      { label: "VRMS", icon: "idCard" },
+      { label: "Badges", icon: "clipboard" },
+      { label: "Access", icon: "shield" },
+    ],
   },
   {
+    id: "display-rentals",
+    strip: "Display Rentals",
+    title: "Display Rentals",
+    href: "/solutions/display-rental",
+    cta: "Explore",
+    icon: "package",
+    cut: "bl",
+    image: "assets/img/home/display-rental.png",
+    imageAlt:
+      "Display rental inventory covering video walls, screens, kiosks, and technical support",
+    imageFit: "contain",
+    points: [
+      { label: "Video walls", icon: "monitor" },
+      { label: "Touch screens", icon: "grid" },
+      { label: "Kiosks", icon: "booth" },
+      { label: "On-site tech", icon: "shield" },
+    ],
+  },
+  {
+    id: "it-services",
+    strip: "IT Services",
     title: "IT Services",
-    text: "Web, apps, hosting, and digital systems support.",
     href: "/solutions/it-services",
+    cta: "Explore",
     icon: "cpu",
-    cut: "bl",
-  },
-  {
-    title: "Branding & Communications",
-    text: "Identity, UI/UX, and campaigns that stay consistent.",
-    href: "/solutions/branding-communications",
-    icon: "palette",
     cut: "tr",
+    image: "assets/img/home/expo-erp-laptop.png",
+    imageAlt: "Stylized laptop showing a TEAM DSR operations dashboard",
+    imageFit: "contain",
+    points: [
+      { label: "Applications", icon: "cpu" },
+      { label: "Web", icon: "monitor" },
+      { label: "ERP", icon: "gear" },
+      { label: "Hosting", icon: "shield" },
+    ],
   },
   {
-    title: "Other Events",
-    text: "Corporate, launches, and celebrations beyond the expo floor.",
-    href: "/solutions/events",
-    icon: "calendar",
+    id: "branding",
+    strip: "Branding",
+    title: "Branding",
+    href: "/solutions/branding-communications",
+    cta: "Explore",
+    icon: "palette",
     cut: "bl",
+    points: [
+      { label: "Identity", icon: "palette" },
+      { label: "UI / UX", icon: "grid" },
+      { label: "Campaigns", icon: "mail" },
+      { label: "AR / VR", icon: "monitor" },
+    ],
+  },
+  {
+    id: "events",
+    strip: "Events",
+    title: "Events",
+    href: "/solutions/events",
+    cta: "Explore",
+    icon: "calendar",
+    cut: "tr",
+    image: "assets/img/home/events.png",
+    imageAlt:
+      "Event formats covering corporate shows, launches, hospitality, and celebrations",
+    imageFit: "contain",
+    points: [
+      { label: "Corporate", icon: "users" },
+      { label: "Launches", icon: "monitor" },
+      { label: "Hospitality", icon: "clipboard" },
+      { label: "Celebrations", icon: "calendar" },
+    ],
   },
 ];
 
-export const homeProcess = [
-  { title: "ERP Setup", icon: "gear" },
-  { title: "Exhibitors", icon: "users" },
-  { title: "Stalls", icon: "grid" },
-  { title: "Vendor Docs", icon: "file" },
-  { title: "Branding", icon: "pen" },
-  { title: "Finance", icon: "wallet" },
+export const homeCapabilities = homeSolutions.map((item) => ({
+  id: item.id,
+  label: item.strip || item.title,
+  href: item.href,
+  icon: item.icon,
+}));
+
+export const homeSystems = {
+  text: "Event operations involve people, data, access, and on-site coordination. Team DSR’s technology systems are designed to support these workflows.",
+  points: [
+    { label: "People", icon: "users" },
+    { label: "Data", icon: "chart" },
+    { label: "Access", icon: "shield" },
+    { label: "On-site", icon: "mapPin" },
+  ],
+};
+
+export const homeProducts = [
+  {
+    id: "erp",
+    kicker: "Online Exhibition Data Management System",
+    title: "Expo ERP",
+    text: "Expo ERP is designed to manage exhibition operations with better visibility, speed, and control. It supports the core workflow of organizers, exhibitors, vendors, the management team, and fabricators through a single digital system.",
+    href: "/systems/expo-erp",
+    cta: "Explore Expo ERP",
+    points: [
+      { label: "Operations", icon: "gear" },
+      { label: "Events", icon: "calendar" },
+      { label: "Documents", icon: "file" },
+      { label: "Marketing", icon: "mail" },
+      { label: "Finance", icon: "wallet" },
+    ],
+    image: "assets/img/home/expo-erp-laptop.png",
+    imageAlt:
+      "Stylized laptop showing a TEAM DSR exhibition operations dashboard layout",
+    layout: "copy-left",
+  },
+  {
+    id: "vrms",
+    kicker: "Visitor Registration & Management System",
+    title: "VRMS",
+    text: "VRMS is built to streamline visitor registration and access management for exhibitions and events. It helps organizers manage pre-registration, on-site registration, access control, and meeting coordination in a structured way.",
+    href: "/systems/vrms",
+    cta: "Explore VRMS",
+    points: [
+      { label: "Registration", icon: "clipboard" },
+      { label: "Badges", icon: "idCard" },
+      { label: "Access", icon: "shield" },
+      { label: "Meetings", icon: "users" },
+      { label: "QR / RFID", icon: "grid" },
+      { label: "Kiosk", icon: "monitor" },
+    ],
+    image: "assets/img/home/vrms.png",
+    imageAlt:
+      "TEAM DSR visitor registration kiosk and VRMS capabilities including badges, access control, and on-site registration",
+    layout: "copy-right",
+    hideImageOnSmall: true,
+  },
+];
+
+export const homeProof = [
+  {
+    title: "Display Rental Solution",
+    text: "Reliable equipment and technical support for visual presentation at exhibitions, launches, and live experiences.",
+    href: "/solutions/display-rental",
+    cta: "View display rentals",
+    image: "assets/img/home/display-rental.png",
+    imageAlt:
+      "Display rental inventory graphic covering video walls, screens, kiosks, and on-site technical support",
+  },
+  {
+    title: "Events",
+    text: "Event services covering formats from corporate shows and product launches to hospitality and celebrations.",
+    href: "/solutions/events",
+    cta: "View events",
+    image: "assets/img/home/events.png",
+    imageAlt:
+      "Event production graphic with a staged set and categories spanning corporate shows, launches, and celebrations",
+  },
+];
+
+export const homePresence = {
+  text: "TEAM DSR has delivered work across multiple cities in India and abroad, supporting projects in exhibitions, events, and related execution environments. Our footprint reflects both operational reach and the ability to handle diverse formats and locations.",
+  indiaCount: nationalCities.length,
+  countryCount: globalRegions.length,
+  globalCityCount: getGlobalCities().length,
+  stats: [
+    { key: "indiaCount", label: "Cities in India" },
+    { key: "countryCount", label: "Countries" },
+    { key: "globalCityCount", label: "Cities abroad" },
+  ],
+  countries: globalRegions.map((region) => region.country),
+  href: "/about/expansion",
+  cta: "Our expansion",
+};
+
+export const homeClients = [
+  {
+    name: "Anita Shah",
+    role: "Programme lead, FICCI",
+    quote:
+      "Registration, badges, and floor coordination stayed in one loop. Exhibitors knew where to go, and we did not lose the first morning.",
+  },
+  {
+    name: "Rahul Mehta",
+    role: "Operations, Vibrant Gujarat",
+    quote:
+      "The summit floor was busy, but visitor flow and on-site support stayed predictable from setup through close.",
+  },
+  {
+    name: "Neha Patel",
+    role: "Event chair, CREDAI",
+    quote:
+      "We needed a partner who could hold the brief and the floor. Planning and show day felt like the same team.",
+  },
+  {
+    name: "Vikram Desai",
+    role: "Secretary, GMA",
+    quote:
+      "From exhibitor kits to access control, the extras that usually slip were already handled before we asked.",
+  },
+  {
+    name: "Sonal Iyer",
+    role: "Show director, PRAVEGA",
+    quote:
+      "A dense exhibition calendar is unforgiving. Delivery stayed on the timetable without thinning out the visitor experience.",
+  },
+  {
+    name: "Kiran Joshi",
+    role: "Event cell, Govt. of Gujarat",
+    quote:
+      "A government programme needs discipline on site. Crowd movement, registration, and briefing all landed as planned.",
+  },
+  {
+    name: "Amit Kulkarni",
+    role: "Organising committee, Auto Expo",
+    quote:
+      "High footfall, tight halls, and a lot of moving parts. The floor still read as organised to exhibitors and visitors.",
+  },
+  {
+    name: "Priya Nair",
+    role: "Sports events, Khel Mahakumbh",
+    quote:
+      "Venue changes and volume usually create noise. On-ground execution stayed calm enough that the sport stayed the story.",
+  },
+  {
+    name: "Harsh Trivedi",
+    role: "Committee, VCCI",
+    quote:
+      "We wanted a trade-body event that felt run, not assembled. The team treated operations as part of the guest experience.",
+  },
 ];

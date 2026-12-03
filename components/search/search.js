@@ -1,4 +1,4 @@
-import { navigation, isNavBuilt } from "../../js/data/navigation.js";
+import { navigation, isNavBuilt, getPrimaryCta } from "../../js/data/navigation.js";
 import { createFocusTrap, onEscape, setBodyLock } from "../../js/utils/a11y.js";
 
 /**
@@ -23,7 +23,7 @@ export function initSearch(root, { openButton }) {
 
   if (suggested) {
     suggested.innerHTML = "";
-    navigation.filter(isNavBuilt).forEach((item) => {
+    [...navigation.filter(isNavBuilt), getPrimaryCta()].forEach((item) => {
       const li = document.createElement("li");
       const link = document.createElement("a");
       link.className = "search-overlay__suggest-link";

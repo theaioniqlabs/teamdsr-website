@@ -20,13 +20,15 @@
       <div id="site-search"></div>
 
       <main id="site-main" class="expo-page expo-page--quiet" tabindex="-1">
+        <div data-page-banner></div>
+
         <div class="expo-page__inner">
           <div class="expo-page__rule" aria-hidden="true"></div>
 
           <header class="expo-intro">
             <div class="expo-intro__copy" data-reveal>
               <p class="expo-page__marker">
-                <span class="expo-page__marker-label">Expo ERP</span>
+                <span class="expo-page__marker-label">Expo ERP System</span>
               </p>
               <h1 class="expo-page__title">
                 <span class="expo-page__title-stack">
@@ -57,17 +59,63 @@
             </div>
           </header>
 
-          <section class="expo-groups" aria-labelledby="expo-groups-title">
+          <section class="expo-stage" id="capability" aria-labelledby="expo-groups-title">
             <header class="expo-section-head" data-reveal>
               <p class="expo-page__marker">
                 <span class="expo-page__marker-label">Capability</span>
               </p>
               <h2 id="expo-groups-title" class="expo-section-head__title td-display">
-                Five control areas
+                Five control areas. One system.
+              </h2>
+              <p class="expo-section-head__text">
+                Operations, the floor, papers, marketing, and money — each has
+                its own module set, all sitting on the same show record.
+              </p>
+            </header>
+            <div class="expo-stage__layout">
+              <figure class="expo-stage__media mod--cut-tr" data-reveal>
+                <img
+                  src="../../assets/img/home/expo-erp-laptop.png"
+                  alt="Laptop showing a TEAM DSR exhibition operations dashboard with stall, report, and payment views"
+                  width="960"
+                  height="640"
+                  decoding="async"
+                />
+                <figcaption>Show operations on one screen.</figcaption>
+              </figure>
+              <div class="expo-mosaic" data-expo-groups data-stagger></div>
+            </div>
+          </section>
+
+          <section class="expo-users" aria-labelledby="expo-users-title">
+            <header class="expo-section-head" data-reveal>
+              <p class="expo-page__marker">
+                <span class="expo-page__marker-label">Who it is for</span>
+              </p>
+              <h2 id="expo-users-title" class="expo-section-head__title td-display">
+                Built for the people running the show.
+              </h2>
+              <p class="expo-section-head__text">
+                Each team logs in to the work they need. The show stays on one
+                record, so nobody is working from a separate spreadsheet.
+              </p>
+            </header>
+            <div class="expo-users__grid" data-expo-users data-stagger></div>
+          </section>
+
+          <section class="expo-helps" aria-labelledby="expo-helps-title">
+            <header class="expo-section-head" data-reveal>
+              <p class="expo-page__marker">
+                <span class="expo-page__marker-label">How it helps</span>
+              </p>
+              <h2 id="expo-helps-title" class="expo-section-head__title td-display">
+                Visibility. Speed. Control.
               </h2>
             </header>
-            <div class="expo-groups__grid" data-expo-groups data-stagger></div>
+            <ul class="expo-helps__list" data-expo-helps data-stagger></ul>
           </section>
+
+          <section class="expo-floor" aria-labelledby="expo-floor-title" data-expo-floor></section>
 
           <section class="expo-modules" id="modules" aria-labelledby="expo-modules-title">
             <header class="expo-section-head expo-modules__head" data-reveal>
@@ -78,26 +126,14 @@
                 <h2 id="expo-modules-title" class="expo-section-head__title td-display">
                   Expo ERP Modules
                 </h2>
+                <p class="expo-section-head__text">
+                  Ten modules cover exhibitor work, stall booking, payments,
+                  badges, fabricators, visitors, marketing, and reports.
+                </p>
               </div>
-              <div class="expo-carousel__controls" data-expo-carousel-controls hidden>
-                <span class="expo-carousel__index" data-expo-carousel-index aria-hidden="true">01 / 10</span>
-                <button type="button" class="expo-carousel__nav" data-expo-carousel-prev aria-label="Previous modules">
-                </button>
-                <ol class="expo-carousel__dots" data-expo-carousel-dots></ol>
-                <button type="button" class="expo-carousel__nav" data-expo-carousel-next aria-label="Next modules">
-                </button>
-              </div>
+              <p class="expo-modules__count" aria-hidden="true">10 Modules</p>
             </header>
-            <div
-              class="expo-carousel"
-              data-expo-modules
-              aria-roledescription="carousel"
-              aria-label="Expo ERP modules"
-            >
-              <div class="expo-carousel__viewport">
-                <div class="expo-carousel__track" data-expo-carousel-track></div>
-              </div>
-            </div>
+            <div class="expo-bento" data-expo-modules data-stagger></div>
           </section>
 
           <section class="expo-enquiry" aria-labelledby="expo-enquiry-title">

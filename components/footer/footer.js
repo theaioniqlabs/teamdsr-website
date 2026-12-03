@@ -26,17 +26,17 @@ function resolveSiteAssets(root) {
 export function initFooter(root) {
   const tagline = root.querySelector("[data-footer-tagline]");
   const cta = root.querySelector("[data-footer-cta]");
+  const demo = root.querySelector("[data-footer-demo]");
   const sitemap = root.querySelector("[data-footer-sitemap]");
   const contact = root.querySelector("[data-footer-contact]");
   const reach = root.querySelector("[data-footer-reach]");
   const copy = root.querySelector("[data-footer-copy]");
-  const icons = root.querySelector("[data-footer-icons]");
 
   resolveSiteAssets(root);
 
   if (tagline) {
     tagline.textContent =
-      "End-to-end exhibition, event, and technology execution.";
+      "Exhibitions, events, and technology brought together through coordinated delivery.";
   }
   if (reach) reach.textContent = contactInfo.reach;
 
@@ -45,25 +45,9 @@ export function initFooter(root) {
     cta.href = primaryCta.href;
     cta.textContent = primaryCta.label;
   }
-
-  if (icons) {
-    icons.innerHTML = `
-      <li>
-        <a class="site-footer__icon-link" href="${contactInfo.phoneHref}" aria-label="Call ${contactInfo.phone}">
-          ${ICON_PHONE}
-        </a>
-      </li>
-      <li>
-        <a class="site-footer__icon-link" href="${contactInfo.emailHref}" aria-label="Email ${contactInfo.email}">
-          ${ICON_MAIL}
-        </a>
-      </li>
-      <li>
-        <a class="site-footer__icon-link" href="${contactInfo.websiteHref}" rel="noopener noreferrer" aria-label="Visit ${contactInfo.website}">
-          ${ICON_WEB}
-        </a>
-      </li>
-    `;
+  if (demo && primaryCta) {
+    const base = primaryCta.href.split("?")[0];
+    demo.href = `${base}?intent=demo`;
   }
 
   if (sitemap) {

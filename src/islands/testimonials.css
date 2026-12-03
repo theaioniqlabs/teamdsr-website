@@ -1,0 +1,81 @@
+@layer theme, base, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@config "../../tailwind.config.js";
+@source "../**/*.{js,jsx}";
+
+@theme inline {
+  --color-background: #ffffff;
+  --color-foreground: #1a1a1a;
+  --color-card: #ffffff;
+  --color-card-foreground: #1a1a1a;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #1a1a1a;
+  --color-primary: #b51224;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #f0f0ee;
+  --color-secondary-foreground: #1a1a1a;
+  --color-muted: #f0f0ee;
+  --color-muted-foreground: #555555;
+  --color-accent: #f8e7e9;
+  --color-accent-foreground: #b51224;
+  --color-destructive: #b51224;
+  --color-border: #e8e8e8;
+  --color-input: #e8e8e8;
+  --color-ring: #b51224;
+  --font-sans: "DM Sans", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Syne", "Segoe UI", system-ui, sans-serif;
+  --radius-lg: 1.5rem;
+  --radius-md: 1.25rem;
+  --radius-sm: 1rem;
+  --radius-xl: 1.75rem;
+}
+
+#home-testimonials,
+#home-vrms-crowd {
+  --background: #ffffff;
+  --foreground: #1a1a1a;
+  --card: #ffffff;
+  --card-foreground: #1a1a1a;
+  --popover: #ffffff;
+  --popover-foreground: #1a1a1a;
+  --primary: #b51224;
+  --primary-foreground: #ffffff;
+  --secondary: #f0f0ee;
+  --secondary-foreground: #1a1a1a;
+  --muted: #f0f0ee;
+  --muted-foreground: #555555;
+  --accent: #f8e7e9;
+  --accent-foreground: #b51224;
+  --destructive: #b51224;
+  --border: #e8e8e8;
+  --input: #e8e8e8;
+  --ring: #b51224;
+  --radius: 1.5rem;
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+#home-testimonials {
+  min-height: 28rem;
+}
+
+#home-testimonials *,
+#home-vrms-crowd * {
+  border-color: var(--border);
+}
+
+#home-testimonials [data-slot="avatar-fallback"] {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #home-testimonials *,
+  #home-vrms-crowd * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -121,7 +121,10 @@
 @media (max-width: 719px) {
   .sol-page__title,
   .expo-page__title,
-  .about-page__title {
+  .about-page__title,
+  .val-page__title,
+  .cli-page__title,
+  .port-page__title {
     font-size: clamp(2rem, 9.5vw, 3.25rem);
   }
 }
