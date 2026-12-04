@@ -51,7 +51,7 @@ function copyRuntimeStatic() {
         path.join(outDir, "components"),
         (name) => name.endsWith(".html") || name.endsWith(".css")
       );
-      for (const subdir of ["img", "logo", "geo"]) {
+      for (const subdir of ["img", "video", "logo", "geo"]) {
         copyFilteredDir(path.join(root, "assets", subdir), path.join(outDir, "assets", subdir));
       }
     },

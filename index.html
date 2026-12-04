@@ -28,6 +28,7 @@
       <div id="site-search"></div>
 
       <main id="site-main" class="home-page" tabindex="-1">
+        <!-- 02a. Sliding Banner -->
         <section
           class="home-banner"
           data-home-banner
@@ -35,175 +36,279 @@
           aria-label="Team DSR highlights"
         ></section>
 
+        <!-- 02b. Hero Banner -->
         <section class="home-hero" aria-labelledby="home-hero-title">
           <div class="home-hero__inner">
-            <div class="home-hero__copy" data-reveal>
-              <p class="home-hero__kicker">Exhibitions, events, and technology</p>
-              <h2 id="home-hero-title" class="home-hero__title td-display">
-                <span class="home-hero__title-lead">Your event,</span>
-                <span class="home-hero__title-accent">run as planned</span>
-              </h2>
-              <p class="home-hero__text">
-                Planning, registration, and the floor — handled together, from
-                first brief to show day.
-              </p>
-              <a
-                class="home-hero__btn home-hero__btn--primary"
-                data-home-href="/contact?intent=demo"
-                href="/contact?intent=demo"
-              >
-                Book a Demo
-              </a>
-            </div>
-            <figure class="home-hero__visual">
-              <span class="home-hero__arc home-hero__arc--a" aria-hidden="true"></span>
-              <span class="home-hero__arc home-hero__arc--b" aria-hidden="true"></span>
-              <img
-                class="home-hero__img"
-                src="./assets/img/home/tech-showcase.png"
-                alt="TEAM DSR registration kit: kiosk, roll-up, tablet, laptop, phone, visitor and exhibitor badges, scanner, and staff badge printer"
-                width="1366"
-                height="768"
-                decoding="async"
-                fetchpriority="high"
-              />
-            </figure>
-          </div>
-          <div class="home-hero__logos" aria-label="Capabilities">
-            <div class="home-hero__logos-viewport">
-              <div class="home-hero__logos-track">
-                <ul class="home-hero__logos-list" data-home-hero-logos></ul>
-                <ul class="home-hero__logos-list" data-home-hero-logos-clone aria-hidden="true"></ul>
+            <div class="home-hero__grid">
+              <div class="home-hero__copy">
+                <p class="td-marker home-hero__kicker">Exhibitions, events, and technology</p>
+                <h2 id="home-hero-title" class="home-hero__title td-display">
+                  <span class="home-hero__title-lead">Your event,</span>
+                  <span class="home-hero__title-accent">run as planned</span>
+                </h2>
+                <p class="home-hero__text">
+                  Planning, registration, and the floor — handled together, from
+                  first brief to show day.
+                </p>
+                <div class="home-hero__actions">
+                  <a
+                    class="home-hero__btn home-hero__btn--primary"
+                    data-home-href="/contact?intent=demo"
+                    href="/contact?intent=demo"
+                  >
+                    Book a Demo
+                  </a>
+                  <a class="home-hero__btn home-hero__btn--ghost" href="#solutions">
+                    Explore Our Solutions
+                  </a>
+                </div>
+              </div>
+
+              <div class="home-hero__stage">
+                <figure class="home-hero__visual mod mod--cut-tr">
+                  <img
+                    class="home-hero__img"
+                    src="./assets/img/home/tech-showcase.png"
+                    alt="TEAM DSR registration kit: kiosk, roll-up, tablet, laptop, phone, visitor and exhibitor badges, scanner, and staff badge printer"
+                    width="1366"
+                    height="768"
+                    decoding="async"
+                    fetchpriority="high"
+                  />
+                </figure>
+                <figure class="home-hero__inset mod mod--cut-bl">
+                  <img
+                    src="./assets/img/home/booth.png"
+                    alt="TEAM DSR exhibition booth on a trade-show floor, with visitors at the counter and the brand lockup behind the desk"
+                    width="640"
+                    height="400"
+                    decoding="async"
+                  />
+                </figure>
               </div>
             </div>
           </div>
         </section>
 
-        <section class="home-about" aria-labelledby="home-about-title">
-          <div class="home-section__inner home-about__inner">
-            <div class="home-about__copy" data-reveal>
-              <span class="td-marker">About us</span>
-              <h2 id="home-about-title" class="td-display">
-                More than just a team. We are a system of execution.
+        <!-- 03. Client Logo Strip -->
+        <section class="home-logo-strip" aria-labelledby="home-logo-strip-title">
+          <div class="home-section__inner">
+            <div class="home-logo-strip__head">
+              <h2 id="home-logo-strip-title" class="home-logo-strip__label">
+                Proudly we have worked for.
               </h2>
-              <p class="visually-hidden">
-                We combine planning, execution, systems, and client support. From
-                concept to delivery, the focus remains on solutions that reduce
-                complexity and improve results.
-              </p>
-              <ul class="home-points" data-home-about-pillars></ul>
-              <a class="td-link home-link" data-home-href="/about" href="/about">
-                Overview
+              <a class="td-link" data-home-href="/projects/clients" href="/projects/clients">
+                Clients
                 <span class="td-link__arrow" aria-hidden="true">→</span>
               </a>
             </div>
-            <div
-              class="card-swap"
-              data-home-about-swap
-              role="region"
-              aria-roledescription="carousel"
-              aria-label="How we work. Swipe or use arrow keys to change cards."
-              tabindex="0"
-            ></div>
+            <ul class="home-logo-strip__grid" data-home-logo-strip></ul>
           </div>
         </section>
 
-        <section class="home-section home-solutions" id="solutions" aria-labelledby="home-solutions-title">
+        <!-- 04. Our Services -->
+        <section class="home-section home-services" id="solutions" aria-labelledby="home-solutions-title">
           <div class="home-section__inner">
-            <header class="home-section__head" data-reveal>
-              <span class="td-marker">What we do</span>
-              <h2 id="home-solutions-title" class="td-display">Everything your event needs to come together.</h2>
+            <header class="home-section__head home-section__head--split" data-reveal>
+              <div>
+                <span class="td-marker">What we do</span>
+                <h2 id="home-solutions-title" class="td-display">
+                  Everything your event needs to come together.
+                </h2>
+              </div>
               <p class="td-lede">
                 Different requirements. One coordinated team. Explore our services
                 across event delivery, exhibition infrastructure, and supporting
                 technology.
               </p>
             </header>
-          </div>
-          <div class="home-strip">
-            <div class="home-section__inner">
-              <ul class="home-strip__list" data-home-capabilities role="tablist" aria-label="Solution areas"></ul>
-            </div>
-          </div>
-          <div class="home-section__inner">
-            <div class="home-sol-stage" data-home-solutions></div>
+            <div class="home-services__grid" data-home-services></div>
           </div>
         </section>
 
+        <!-- 05. About Team DSR -->
+        <section class="home-section home-about" id="about" aria-labelledby="home-about-title">
+          <div class="home-section__inner home-about__inner" data-reveal>
+            <div class="home-about__media-col">
+              <figure class="home-about__photo mod mod--cut-tr">
+                <img
+                  src="./assets/img/about/team.png"
+                  alt="The TEAM DSR Executorrs LLP team in matching grey suits"
+                  width="960"
+                  height="720"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <ul class="home-about__values" data-home-about-values aria-label="Our values"></ul>
+            </div>
+            <div class="home-about__copy">
+              <span class="td-marker">About us</span>
+              <h2 id="home-about-title" class="td-display">
+                More than just a team. We are a system of execution.
+              </h2>
+              <p class="home-about__text">
+                We combine planning, execution, systems, and client support. From
+                concept to delivery, the focus remains on solutions that reduce
+                complexity and improve results.
+              </p>
+              <ul class="home-points" data-home-about-pillars></ul>
+              <div class="home-about__actions">
+                <a class="td-link home-link" data-home-href="/about" href="/about">
+                  Overview
+                  <span class="td-link__arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="td-link home-link home-link--muted" data-home-href="/about/values" href="/about/values">
+                  Vision &amp; Values
+                  <span class="td-link__arrow" aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 06. Expo ERP & VRMS -->
         <section class="home-section home-products" id="systems" aria-labelledby="home-products-title">
           <div class="home-section__inner">
-            <header class="home-section__head" data-reveal>
-              <span class="td-marker">Event technology</span>
-              <h2 id="home-products-title" class="td-display">Technology that supports event operations.</h2>
-              <p class="visually-hidden">
-                Event operations involve people, data, access, and on-site
-                coordination. Team DSR’s technology systems are designed to
-                support these workflows.
-              </p>
-              <ul class="home-points" data-home-systems-points></ul>
+            <header class="home-section__head home-section__head--split" data-reveal>
+              <div>
+                <span class="td-marker">Event technology</span>
+                <h2 id="home-products-title" class="td-display">
+                  Technology that supports event operations.
+                </h2>
+              </div>
+              <div class="home-products__intro-aside">
+                <p class="td-lede">
+                  Event operations involve people, data, access, and on-site
+                  coordination. Team DSR’s technology systems are designed to
+                  support these workflows.
+                </p>
+                <ul class="home-points home-points--inline" data-home-systems-points></ul>
+              </div>
             </header>
             <div class="home-products__list" data-home-products></div>
           </div>
         </section>
 
-        <section class="home-section home-vrms" id="vrms" aria-labelledby="home-vrms-title">
+        <!-- 07. Company Statistics -->
+        <section class="home-stats" aria-label="Operational footprint statistics">
           <div class="home-section__inner">
-            <div class="home-products__list" data-home-vrms></div>
-            <div id="home-vrms-crowd" class="home-vrms__crowd" aria-hidden="true"></div>
+            <ul class="home-stats__list" data-home-stats></ul>
           </div>
         </section>
 
-        <section class="home-section home-proof" id="work" aria-labelledby="home-proof-title">
+        <!-- 08. Featured Projects / Selected Execution -->
+        <section class="home-section home-execution" id="work" aria-labelledby="home-execution-title">
           <div class="home-section__inner">
-            <header class="home-section__head" data-reveal>
-              <span class="td-marker">Display &amp; events</span>
-              <h2 id="home-proof-title" class="td-display">Visual presentation and live events.</h2>
+            <header class="home-section__head home-section__head--split" data-reveal>
+              <div>
+                <span class="td-marker">Portfolio</span>
+                <h2 id="home-execution-title" class="td-display">
+                  Organisations we proudly work with.
+                </h2>
+              </div>
               <p class="td-lede">
-                Display rental inventory and event formats from the company
-                profile, linked to the live solution pages.
+                Chambers of commerce, industry associations, government summits, and
+                exhibition partners across India and abroad.
               </p>
             </header>
-            <div class="home-proof__grid" data-home-proof></div>
+            <div class="home-execution__layout" data-home-execution></div>
           </div>
         </section>
 
+        <!-- 09. How We Work -->
+        <section class="home-section home-process" id="process" aria-labelledby="home-process-title">
+          <div class="home-section__inner">
+            <header class="home-section__head home-section__head--split" data-reveal>
+              <div>
+                <span class="td-marker">How we work</span>
+                <h2 id="home-process-title" class="td-display">Concept to delivery</h2>
+              </div>
+              <p class="td-lede">
+                TEAM DSR is a system of execution. These statements keep planning,
+                show day, and technology pointed at the same outcome: clarity,
+                control, and delivery you can depend on.
+              </p>
+            </header>
+            <ol class="home-process__timeline" data-home-process></ol>
+            <div class="home-process__foot">
+              <a class="td-link home-link" data-home-href="/about/values" href="/about/values">
+                Vision &amp; Values
+                <span class="td-link__arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- 10. Media Gallery -->
+        <section class="home-section home-gallery" id="gallery" aria-labelledby="home-gallery-title">
+          <div class="home-section__inner">
+            <header class="home-section__head home-section__head--action" data-reveal>
+              <div>
+                <span class="td-marker">Display &amp; events</span>
+                <h2 id="home-gallery-title" class="td-display">
+                  Visual presentation and live events.
+                </h2>
+                <p class="td-lede">
+                  Curated moments from exhibitions, registration desks, summits, and show-day execution.
+                </p>
+              </div>
+              <a class="td-link home-link" data-home-href="/projects/portfolio#gallery" href="/projects/portfolio#gallery">
+                Explore full gallery
+                <span class="td-link__arrow" aria-hidden="true">→</span>
+              </a>
+            </header>
+            <div class="home-gallery__carousel" data-home-gallery></div>
+          </div>
+        </section>
+
+        <!-- 11. Testimonials -->
+        <section class="home-section home-testimonials" id="clients" aria-labelledby="home-testimonials-title">
+          <div class="home-section__inner">
+            <header class="home-section__head home-section__head--action" data-reveal>
+              <div>
+                <span class="td-marker">Clients</span>
+                <h2 id="home-testimonials-title" class="td-display">
+                  Proudly we have worked for.
+                </h2>
+              </div>
+              <div class="home-testimonials__controls" data-home-testimonials-controls></div>
+            </header>
+            <div class="home-testimonials__stage" data-home-testimonials></div>
+            <div class="home-testimonials__dots" data-home-testimonials-dots></div>
+          </div>
+        </section>
+
+        <!-- 12. Global Presence -->
         <section class="home-section home-presence" id="expansion" aria-labelledby="home-presence-title">
-          <div class="home-section__inner home-presence__layout">
-            <div class="home-presence__copy" data-reveal>
+          <div class="home-section__inner home-presence__layout" data-reveal>
+            <div class="home-presence__copy">
               <span class="td-marker">Industry experience</span>
-              <h2 id="home-presence-title" class="td-display">Ready for events wherever the requirements take us.</h2>
-              <p class="visually-hidden">
+              <h2 id="home-presence-title" class="td-display">
+                Ready for events wherever the requirements take us.
+              </h2>
+              <p class="home-presence__text">
                 TEAM DSR has delivered work across multiple cities in India and
                 abroad, supporting projects in exhibitions, events, and related
-                execution environments.
+                execution environments. Our footprint reflects both operational
+                reach and the ability to handle diverse formats and locations.
               </p>
-              <ul class="home-presence__stats" data-home-presence-counts></ul>
+              <ul class="home-presence__regions" data-home-presence-regions aria-label="Countries with delivered work"></ul>
               <a class="td-link home-link" data-home-href="/about/expansion" href="/about/expansion">
                 Our expansion
                 <span class="td-link__arrow" aria-hidden="true">→</span>
               </a>
             </div>
-            <ul class="home-presence__regions" data-home-presence-regions aria-label="Countries with delivered work"></ul>
-          </div>
-        </section>
-
-        <section class="home-section home-testimonials" id="clients" aria-labelledby="home-testimonials-title">
-          <div class="home-section__inner">
-            <header class="home-section__head">
-              <span class="td-marker">Clients</span>
-              <h2 id="home-testimonials-title" class="td-display">Proudly we have worked for.</h2>
-            </header>
-            <div id="home-testimonials"></div>
+            <div class="home-presence__map-card mod mod--cut-tr" data-home-presence-map></div>
           </div>
         </section>
       </main>
 
+      <!-- 13. Final Contact CTA & 14. Footer -->
       <div id="site-footer"></div>
     </div>
 
     <script type="module" src="./js/app.js"></script>
     <script type="module" src="./js/pages/home.js"></script>
-    <script type="module" src="./src/islands/testimonials.jsx"></script>
-    <script type="module" src="./src/islands/skiper39.jsx"></script>
   </body>
 </html>

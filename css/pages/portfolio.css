@@ -124,6 +124,8 @@
   gap: var(--space-4) var(--space-6);
 }
 
+.port-gallery,
+.port-reels,
 .port-wall {
   display: flex;
   flex-direction: column;

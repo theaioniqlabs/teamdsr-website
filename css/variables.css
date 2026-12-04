@@ -84,9 +84,9 @@
   --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
 
-  /* Layout — 12-col content rail */
-  --container-content: 1200px;
-  --container-max: 1200px;
+  /* Layout — 12-col content rail (1320px desktop max) */
+  --container-content: 1320px;
+  --container-max: 1320px;
   --grid-columns: 12;
   --grid-gutter: 1rem;
   --page-inline: clamp(1.25rem, 5vw, 2rem);

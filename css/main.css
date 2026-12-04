@@ -6,6 +6,7 @@
 @import url("./shared/grid.css");
 @import url("./shared/page-banner.css");
 @import url("./shared/page-shell.css");
+@import url("./shared/media-carousel.css");
 
 body {
   font-family: var(--font-sans);

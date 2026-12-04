@@ -1,8 +1,14 @@
 import { portfolioPage } from "../data/portfolio.js";
+import { galleryItems, GALLERY_CATEGORIES } from "../data/gallery.js";
 import { icon } from "../utils/icons.js";
 import { initReveal } from "../utils/reveal.js";
 import { resolveSitePath } from "../utils/site-root.js";
 import { mountPageBanner } from "../utils/page-banner.js";
+import {
+  mountStageGallery,
+  mountMediaCarousel,
+  ensureMediaLightbox,
+} from "../utils/media-carousel.js";
 
 function hrefFor(path) {
   const value = String(path || "");
@@ -50,10 +56,49 @@ function mountGrid(root) {
   grid.innerHTML = items.map(renderOrgCard).join("");
 }
 
+function mountFullGallery(root) {
+  const stageMount = root.querySelector("[data-portfolio-stage-gallery]");
+  const reelsMount = root.querySelector("[data-portfolio-video-carousel]");
+  const galleryCount = root.querySelector("[data-gallery-count]");
+  const reelsCount = root.querySelector("[data-reels-count]");
+
+  const lightbox = ensureMediaLightbox(hrefFor);
+  const videos = galleryItems.filter((item) => item.type === "video");
+  const photoCount = galleryItems.length - videos.length;
+
+  if (galleryCount) {
+    galleryCount.textContent = `${photoCount} photos · ${videos.length} videos`;
+  }
+  if (reelsCount) {
+    reelsCount.textContent = `${videos.length} highlight clips`;
+  }
+
+  if (stageMount) {
+    mountStageGallery({
+      mount: stageMount,
+      allItems: galleryItems,
+      categories: GALLERY_CATEGORIES,
+      resolveHref: hrefFor,
+      onOpenLightbox: (list, idx, trigger) => lightbox.open(list, idx, trigger),
+    });
+  }
+
+  if (reelsMount) {
+    mountMediaCarousel({
+      mount: reelsMount,
+      items: videos,
+      resolveHref: hrefFor,
+      label: "Team DSR live event video reels",
+      onOpen: (list, idx, trigger) => lightbox.open(list, idx, trigger),
+    });
+  }
+}
+
 function initPortfolioPage() {
   const root = document.querySelector(".port-page") || document;
 
   mountPageBanner(root, portfolioPage.banner);
+  mountFullGallery(root);
   mountGrid(root);
 
   root.querySelectorAll("[data-icon]").forEach((el) => {

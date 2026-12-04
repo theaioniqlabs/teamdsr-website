@@ -1,0 +1,892 @@
+/**
+ * Curated execution media gallery (optimized WebP photos & H.264 highlight videos).
+ * Single source of truth for Homepage highlight carousel and Projects full gallery.
+ */
+
+export const GALLERY_CATEGORIES = [
+  "All",
+  "Exhibitions",
+  "Registration & Tech",
+  "Summits & Events",
+  "Production & Venues",
+  "Team & Culture"
+];
+
+export const galleryItems = [
+  {
+    "id": "aluminium-bharat-team",
+    "type": "image",
+    "category": "Exhibitions",
+    "title": "Aluminium Bharat \u2014 Managed by TEAM DSR",
+    "alt": "TEAM DSR operations crew on stage at Aluminium Bharat exhibition",
+    "src": "assets/img/gallery/aluminium-bharat-team.webp",
+    "width": 1440,
+    "height": 1080,
+    "home": true
+  },
+  {
+    "id": "engimach-gandhinagar-crew",
+    "type": "image",
+    "category": "Exhibitions",
+    "title": "ENGIMACH Gandhinagar Operations",
+    "alt": "Registration and execution crew at ENGIMACH 2023 in Gandhinagar",
+    "src": "assets/img/gallery/engimach-gandhinagar-crew.webp",
+    "width": 1440,
+    "height": 1080,
+    "home": true
+  },
+  {
+    "id": "yashobhoomi-iicc-delhi",
+    "type": "image",
+    "category": "Exhibitions",
+    "title": "Yashobhoomi IICC New Delhi",
+    "alt": "Full TEAM DSR floor and registration crew inside Yashobhoomi Convention Centre",
+    "src": "assets/img/gallery/yashobhoomi-iicc-delhi.webp",
+    "width": 1440,
+    "height": 810,
+    "home": true
+  },
+  {
+    "id": "fabexa-execution-team",
+    "type": "image",
+    "category": "Exhibitions",
+    "title": "FABEXA 2024 Trade Show",
+    "alt": "TEAM DSR core and floor team on the red carpet at FABEXA 2024",
+    "src": "assets/img/gallery/fabexa-execution-team.webp",
+    "width": 1280,
+    "height": 960,
+    "home": true
+  },
+  {
+    "id": "world-of-textile-walkthrough",
+    "type": "video",
+    "category": "Exhibitions",
+    "title": "World of Textile Expo Walkthrough",
+    "alt": "Entrance arch and live trade-show floor walkthrough at World of Textile",
+    "src": "assets/video/gallery/world-of-textile-walkthrough.mp4",
+    "poster": "assets/img/gallery/posters/world-of-textile-walkthrough.webp",
+    "width": 848,
+    "height": 478,
+    "duration": 16,
+    "home": true
+  },
+  {
+    "id": "bharat-buildcon-leadership",
+    "type": "image",
+    "category": "Exhibitions",
+    "title": "Bharat Buildcon Leadership & Delivery",
+    "alt": "TEAM DSR leadership and management team at Bharat Buildcon",
+    "src": "assets/img/gallery/bharat-buildcon-leadership.webp",
+    "width": 1280,
+    "height": 720,
+    "home": true
+  },
+  {
+    "id": "evmbox-symposium-counters",
+    "type": "image",
+    "category": "Registration & Tech",
+    "title": "Multi-Counter Delegate Registration",
+    "alt": "Structured multi-counter symposium registration booths with queuing and staff",
+    "src": "assets/img/gallery/evmbox-symposium-counters.webp",
+    "width": 1440,
+    "height": 649,
+    "home": true
+  },
+  {
+    "id": "blue-carpet-registration-bank",
+    "type": "image",
+    "category": "Registration & Tech",
+    "title": "High-Volume Registration Pavilion",
+    "alt": "Full-scale registration desk bank staffed for rapid attendee check-in",
+    "src": "assets/img/gallery/blue-carpet-registration-bank.webp",
+    "width": 1440,
+    "height": 1080,
+    "home": true
+  },
+  {
+    "id": "glass-pavilion-helpdesk",
+    "type": "image",
+    "category": "Registration & Tech",
+    "title": "Glass-Enclosed Registration & Helpdesk",
+    "alt": "Modern glass-walled delegate registration counters and helpdesk pavilion",
+    "src": "assets/img/gallery/glass-pavilion-helpdesk.webp",
+    "width": 1440,
+    "height": 1080,
+    "home": true
+  },
+  {
+    "id": "credai-registration-counters",
+    "type": "video",
+    "category": "Registration & Tech",
+    "title": "CREDAI Property Show Registration",
+    "alt": "TEAM DSR branded registration counters ready for visitor flow",
+    "src": "assets/video/gallery/credai-registration-counters.mp4",
+    "poster": "assets/img/gallery/posters/credai-registration-counters.webp",
+    "width": 478,
+    "height": 850,
+    "duration": 14,
+    "home": true
+  },
+  {
+    "id": "mega-plenary-summit-hall",
+    "type": "image",
+    "category": "Summits & Events",
+    "title": "Mega Plenary Summit Auditorium",
+    "alt": "Packed exhibition and summit auditorium with stage and overhead banners",
+    "src": "assets/img/gallery/mega-plenary-summit-hall.webp",
+    "width": 1440,
+    "height": 649,
+    "home": true
+  },
+  {
+    "id": "multi-screen-conference-stage",
+    "type": "image",
+    "category": "Summits & Events",
+    "title": "Widescreen Conference Keynote Hall",
+    "alt": "Full conference hall with panoramic multi-screen stage production",
+    "src": "assets/img/gallery/multi-screen-conference-stage.webp",
+    "width": 1280,
+    "height": 720,
+    "home": true
+  },
+  {
+    "id": "aerial-exhibition-complex",
+    "type": "image",
+    "category": "Production & Venues",
+    "title": "Multi-Hall Exhibition Infrastructure",
+    "alt": "Aerial view of large-scale multi-hall exhibition complex and venue layout",
+    "src": "assets/img/gallery/aerial-exhibition-complex.webp",
+    "width": 1080,
+    "height": 720,
+    "home": true
+  },
+  {
+    "id": "expo-red-carpet-aisle",
+    "type": "image",
+    "category": "Production & Venues",
+    "title": "Exhibition Floor & Pavilion Aisles",
+    "alt": "Finished trade-show floor with custom stalls and red-carpet visitor aisles",
+    "src": "assets/img/gallery/expo-red-carpet-aisle.webp",
+    "width": 1280,
+    "height": 590,
+    "home": true
+  },
+  {
+    "id": "vrms-live-badge-printing",
+    "type": "video",
+    "category": "Registration & Tech",
+    "title": "VRMS Live QR Scan & Badge Printing",
+    "alt": "On-site operator scanning QR codes and printing visitor badges in real time",
+    "src": "assets/video/gallery/vrms-live-badge-printing.mp4",
+    "poster": "assets/img/gallery/posters/vrms-live-badge-printing.webp",
+    "width": 576,
+    "height": 496,
+    "duration": 16,
+    "home": true
+  },
+  {
+    "id": "engimach-uniformed-squad",
+    "type": "image",
+    "category": "Exhibitions",
+    "title": "ENGIMACH Full Uniformed Squad",
+    "alt": "Large uniformed registration and crowd-management squad at ENGIMACH",
+    "src": "assets/img/gallery/engimach-uniformed-squad.webp",
+    "width": 1440,
+    "height": 1080,
+    "home": false
+  },
+  {
+    "id": "hema-pharma-registration",
+    "type": "image",
+    "category": "Exhibitions",
+    "title": "HEMA Exhibition Registration Team",
+    "alt": "TEAM DSR registration unit in front of pre-registered and spot counters",
+    "src": "assets/img/gallery/hema-pharma-registration.webp",
+    "width": 1440,
+    "height": 646,
+    "home": false
+  },
+  {
+    "id": "gopex-expo-crew",
+    "type": "image",
+    "category": "Exhibitions",
+    "title": "GOPEX Trade Expo Crew",
+    "alt": "On-ground registration and exhibitor support team at GOPEX",
+    "src": "assets/img/gallery/gopex-expo-crew.webp",
+    "width": 1440,
+    "height": 1080,
+    "home": false
+  },
+  {
+    "id": "hbs-2024-showcase",
+    "type": "image",
+    "category": "Exhibitions",
+    "title": "HBS 2024 Exhibition Floor",
+    "alt": "Full TEAM DSR crew at Welcome to HBS 2024 exhibition entrance",
+    "src": "assets/img/gallery/hbs-2024-showcase.webp",
+    "width": 1440,
+    "height": 810,
+    "home": false
+  },
+  {
+    "id": "self-service-kiosk-checkin",
+    "type": "video",
+    "category": "Registration & Tech",
+    "title": "Self-Service Visitor Kiosk",
+    "alt": "Visitor completing fast digital check-in at a self-service kiosk",
+    "src": "assets/video/gallery/self-service-kiosk-checkin.mp4",
+    "poster": "assets/img/gallery/posters/self-service-kiosk-checkin.webp",
+    "width": 480,
+    "height": 848,
+    "duration": 4.0,
+    "home": true
+  },
+  {
+    "id": "hbs-2025-team",
+    "type": "image",
+    "category": "Exhibitions",
+    "title": "HBS 2025 Execution Team",
+    "alt": "TEAM DSR uniformed operations team at HBS 2025 trade show",
+    "src": "assets/img/gallery/hbs-2025-team.webp",
+    "width": 1440,
+    "height": 590,
+    "home": false
+  },
+  {
+    "id": "isar-2023-congress",
+    "type": "image",
+    "category": "Exhibitions",
+    "title": "ISAR 2023 Embryology Congress",
+    "alt": "Delegate registration team at ISAR 2023 medical congress",
+    "src": "assets/img/gallery/isar-2023-congress.webp",
+    "width": 1440,
+    "height": 1440,
+    "home": false
+  },
+  {
+    "id": "expo-aisle-footfall",
+    "type": "image",
+    "category": "Exhibitions",
+    "title": "High-Footfall Trade Fair Aisle",
+    "alt": "Visitors navigating crowded exhibition hall booths and aisles",
+    "src": "assets/img/gallery/expo-aisle-footfall.webp",
+    "width": 1152,
+    "height": 532,
+    "home": false
+  },
+  {
+    "id": "bharat-buildcon-panel",
+    "type": "image",
+    "category": "Exhibitions",
+    "title": "Bharat Buildcon Executive Team",
+    "alt": "Project directors in formal attire at Bharat Buildcon backdrop",
+    "src": "assets/img/gallery/bharat-buildcon-panel.webp",
+    "width": 1280,
+    "height": 720,
+    "home": false
+  },
+  {
+    "id": "exhibitor-visitor-floor-flow",
+    "type": "video",
+    "category": "Exhibitions",
+    "title": "Live Exhibition Floor & Crowd Flow",
+    "alt": "Active visitor movement and booth engagement inside exhibition hall",
+    "src": "assets/video/gallery/exhibitor-visitor-floor-flow.mp4",
+    "poster": "assets/img/gallery/posters/exhibitor-visitor-floor-flow.webp",
+    "width": 478,
+    "height": 850,
+    "duration": 15,
+    "home": false
+  },
+  {
+    "id": "bharat-buildcon-lounge",
+    "type": "image",
+    "category": "Exhibitions",
+    "title": "Bharat Buildcon VIP Lounge",
+    "alt": "Management team seated at the Bharat Buildcon VIP hospitality lounge",
+    "src": "assets/img/gallery/bharat-buildcon-lounge.webp",
+    "width": 1440,
+    "height": 1080,
+    "home": false
+  },
+  {
+    "id": "gpbs-2025-squad",
+    "type": "image",
+    "category": "Exhibitions",
+    "title": "GPBS 2025 Mega Expo Team",
+    "alt": "Full execution crew gathered at GPBS 2025 exhibition pavilion",
+    "src": "assets/img/gallery/gpbs-2025-squad.webp",
+    "width": 1280,
+    "height": 853,
+    "home": false
+  },
+  {
+    "id": "hbs-venue-crew",
+    "type": "image",
+    "category": "Exhibitions",
+    "title": "HBS Exhibition Hall Crew",
+    "alt": "Operations and registration team inside the HBS exhibition hall",
+    "src": "assets/img/gallery/hbs-venue-crew.webp",
+    "width": 1280,
+    "height": 960,
+    "home": false
+  },
+  {
+    "id": "b2c-jewellery-expo",
+    "type": "image",
+    "category": "Exhibitions",
+    "title": "International Jewellery Expo Team",
+    "alt": "TEAM DSR floor team at the B2C Jewellery exhibition",
+    "src": "assets/img/gallery/b2c-jewellery-expo.webp",
+    "width": 1152,
+    "height": 864,
+    "home": false
+  },
+  {
+    "id": "visitor-registration-rush",
+    "type": "video",
+    "category": "Registration & Tech",
+    "title": "High-Volume Check-In Desk",
+    "alt": "Visitors interacting with registration executives at show opening",
+    "src": "assets/video/gallery/visitor-registration-rush.mp4",
+    "poster": "assets/img/gallery/posters/visitor-registration-rush.webp",
+    "width": 478,
+    "height": 850,
+    "duration": 15,
+    "home": false
+  },
+  {
+    "id": "lexcru-corporate-event",
+    "type": "image",
+    "category": "Exhibitions",
+    "title": "Lexcru Corporate Showcase",
+    "alt": "Full event management crew inside corporate convention lobby",
+    "src": "assets/img/gallery/lexcru-corporate-event.webp",
+    "width": 1440,
+    "height": 1084,
+    "home": false
+  },
+  {
+    "id": "delegate-checkin-counter",
+    "type": "image",
+    "category": "Registration & Tech",
+    "title": "Live Delegate Badge Check-In",
+    "alt": "Staff assisting delegates and issuing badges at registration windows",
+    "src": "assets/img/gallery/delegate-checkin-counter.webp",
+    "width": 1440,
+    "height": 649,
+    "home": false
+  },
+  {
+    "id": "registration-laptop-stations",
+    "type": "image",
+    "category": "Registration & Tech",
+    "title": "Networked Check-In Terminals",
+    "alt": "Operators running Expo ERP and VRMS laptops at registration counters",
+    "src": "assets/img/gallery/registration-laptop-stations.webp",
+    "width": 1440,
+    "height": 649,
+    "home": false
+  },
+  {
+    "id": "spot-registration-rush",
+    "type": "image",
+    "category": "Registration & Tech",
+    "title": "On-Spot Visitor Registration Flow",
+    "alt": "High-volume visitor queue managed smoothly at exhibition registration",
+    "src": "assets/img/gallery/spot-registration-rush.webp",
+    "width": 1440,
+    "height": 649,
+    "home": false
+  },
+  {
+    "id": "delegate-badge-handover",
+    "type": "video",
+    "category": "Registration & Tech",
+    "title": "Delegate Kit & Badge Handover",
+    "alt": "Structured delegate verification and badge handover at event counter",
+    "src": "assets/video/gallery/delegate-badge-handover.mp4",
+    "poster": "assets/img/gallery/posters/delegate-badge-handover.webp",
+    "width": 368,
+    "height": 432,
+    "duration": 15,
+    "home": false
+  },
+  {
+    "id": "counter-terminal-operations",
+    "type": "image",
+    "category": "Registration & Tech",
+    "title": "Live Counter Terminal Desk",
+    "alt": "Registration executives operating dual-screen check-in terminals",
+    "src": "assets/img/gallery/counter-terminal-operations.webp",
+    "width": 1156,
+    "height": 521,
+    "home": false
+  },
+  {
+    "id": "uniformed-helpdesk-lineup",
+    "type": "image",
+    "category": "Registration & Tech",
+    "title": "Corporate Helpdesk Line-Up",
+    "alt": "Suited hospitality and registration leads stationed at venue counters",
+    "src": "assets/img/gallery/uniformed-helpdesk-lineup.webp",
+    "width": 1440,
+    "height": 649,
+    "home": false
+  },
+  {
+    "id": "hbs-spot-queue",
+    "type": "image",
+    "category": "Registration & Tech",
+    "title": "Visitor On-Spot Check-In",
+    "alt": "Attendees queuing at dedicated Visitor On-Spot Registration booths",
+    "src": "assets/img/gallery/hbs-spot-queue.webp",
+    "width": 1232,
+    "height": 1440,
+    "home": false
+  },
+  {
+    "id": "inside-registration-booth",
+    "type": "image",
+    "category": "Registration & Tech",
+    "title": "Behind the Registration Desk",
+    "alt": "Synchronized back-office desk team processing visitor badges",
+    "src": "assets/img/gallery/inside-registration-booth.webp",
+    "width": 1095,
+    "height": 1280,
+    "home": false
+  },
+  {
+    "id": "expo-hall-illuminated-entry",
+    "type": "video",
+    "category": "Production & Venues",
+    "title": "Exhibition Hall 1 Grand Facade",
+    "alt": "Illuminated exhibition hall exterior welcoming delegates and exhibitors",
+    "src": "assets/video/gallery/expo-hall-illuminated-entry.mp4",
+    "poster": "assets/img/gallery/posters/expo-hall-illuminated-entry.webp",
+    "width": 480,
+    "height": 848,
+    "duration": 14,
+    "home": false
+  },
+  {
+    "id": "qr-scanner-hardware-kit",
+    "type": "image",
+    "category": "Registration & Tech",
+    "title": "QR & Barcode Scanner Deployment Kit",
+    "alt": "Tabletop array of handheld QR scanners and hardware prepped for show day",
+    "src": "assets/img/gallery/qr-scanner-hardware-kit.webp",
+    "width": 1280,
+    "height": 1220,
+    "home": false
+  },
+  {
+    "id": "six-bay-registration-setup",
+    "type": "image",
+    "category": "Registration & Tech",
+    "title": "Six-Bay Registration Setup",
+    "alt": "Clean six-bay registration hall ready ahead of exhibition opening",
+    "src": "assets/img/gallery/six-bay-registration-setup.webp",
+    "width": 1440,
+    "height": 1084,
+    "home": false
+  },
+  {
+    "id": "express-registration-entry",
+    "type": "image",
+    "category": "Registration & Tech",
+    "title": "Express Badge Entry Gate",
+    "alt": "Illuminated registration booths and express entry lanes on show day",
+    "src": "assets/img/gallery/express-registration-entry.webp",
+    "width": 1440,
+    "height": 1080,
+    "home": false
+  },
+  {
+    "id": "online-spot-desks",
+    "type": "image",
+    "category": "Registration & Tech",
+    "title": "Online & Spot Registration Booths",
+    "alt": "Separated online pre-registered and spot registration service counters",
+    "src": "assets/img/gallery/online-spot-desks.webp",
+    "width": 1440,
+    "height": 1080,
+    "home": false
+  },
+  {
+    "id": "pre-event-team-briefing",
+    "type": "video",
+    "category": "Team & Culture",
+    "title": "Pre-Event Operations Briefing",
+    "alt": "Team leads aligning on show-day checklists and floor assignments",
+    "src": "assets/video/gallery/pre-event-team-briefing.mp4",
+    "poster": "assets/img/gallery/posters/pre-event-team-briefing.webp",
+    "width": 640,
+    "height": 352,
+    "duration": 4.6,
+    "home": false
+  },
+  {
+    "id": "patron-vip-checkin",
+    "type": "image",
+    "category": "Registration & Tech",
+    "title": "Patron & VIP Check-In Desk",
+    "alt": "Dedicated Patron desk with digital check-in terminal",
+    "src": "assets/img/gallery/patron-vip-checkin.webp",
+    "width": 1440,
+    "height": 1080,
+    "home": false
+  },
+  {
+    "id": "dahej-award-ceremony",
+    "type": "image",
+    "category": "Summits & Events",
+    "title": "Dahej Industrial Expo Awards",
+    "alt": "Best Award Ceremony leadership panel on the main stage",
+    "src": "assets/img/gallery/dahej-award-ceremony.webp",
+    "width": 1440,
+    "height": 1080,
+    "home": false
+  },
+  {
+    "id": "inaugural-lamp-lighting",
+    "type": "image",
+    "category": "Summits & Events",
+    "title": "Summit Inaugural Lamp Lighting",
+    "alt": "Dignitaries inaugurating the industrial expo with traditional lamp lighting",
+    "src": "assets/img/gallery/inaugural-lamp-lighting.webp",
+    "width": 1440,
+    "height": 1081,
+    "home": false
+  },
+  {
+    "id": "cstp-cultural-stage",
+    "type": "image",
+    "category": "Summits & Events",
+    "title": "CSTP Evening Cultural Stage",
+    "alt": "Performers and hosts under concert lighting on the CSTP main stage",
+    "src": "assets/img/gallery/cstp-cultural-stage.webp",
+    "width": 1280,
+    "height": 960,
+    "home": false
+  },
+  {
+    "id": "cstp-stage-performance",
+    "type": "video",
+    "category": "Summits & Events",
+    "title": "Live Stage & Cultural Production",
+    "alt": "Full stage lighting, audio, and live performance execution",
+    "src": "assets/video/gallery/cstp-stage-performance.mp4",
+    "poster": "assets/img/gallery/posters/cstp-stage-performance.webp",
+    "width": 640,
+    "height": 352,
+    "duration": 16,
+    "home": false
+  },
+  {
+    "id": "conference-hall-preopen",
+    "type": "image",
+    "category": "Summits & Events",
+    "title": "Conference Hall Ready for Delegates",
+    "alt": "VIP lounge seating and widescreen LED stage prior to delegate entry",
+    "src": "assets/img/gallery/conference-hall-preopen.webp",
+    "width": 1280,
+    "height": 960,
+    "home": false
+  },
+  {
+    "id": "grand-stage-felicitation",
+    "type": "image",
+    "category": "Summits & Events",
+    "title": "Grand Stage Felicitation Ceremony",
+    "alt": "Large-scale convention stage ceremony with dignitaries and hosts",
+    "src": "assets/img/gallery/grand-stage-felicitation.webp",
+    "width": 1440,
+    "height": 959,
+    "home": false
+  },
+  {
+    "id": "evening-gala-performance",
+    "type": "image",
+    "category": "Summits & Events",
+    "title": "Corporate Gala & Live Show",
+    "alt": "Hosts and performers on illuminated stage during corporate gala night",
+    "src": "assets/img/gallery/evening-gala-performance.webp",
+    "width": 1152,
+    "height": 864,
+    "home": false
+  },
+  {
+    "id": "mahatma-mandir-stage",
+    "type": "image",
+    "category": "Summits & Events",
+    "title": "Mahatma Mandir Convention Stage",
+    "alt": "Executive team assembled on stage at Mahatma Mandir Convention Centre",
+    "src": "assets/img/gallery/mahatma-mandir-stage.webp",
+    "width": 1280,
+    "height": 960,
+    "home": false
+  },
+  {
+    "id": "branded-expo-aisle-reel",
+    "type": "video",
+    "category": "Exhibitions",
+    "title": "Branded Exhibition Aisle Reel",
+    "alt": "Custom floor graphics and bustling exhibitor corridor",
+    "src": "assets/video/gallery/branded-expo-aisle-reel.mp4",
+    "poster": "assets/img/gallery/posters/branded-expo-aisle-reel.webp",
+    "width": 478,
+    "height": 850,
+    "duration": 13.2,
+    "home": false
+  },
+  {
+    "id": "aerial-expo-grounds",
+    "type": "image",
+    "category": "Production & Venues",
+    "title": "Aerial View of Mega Expo Grounds",
+    "alt": "Wide drone shot capturing exhibition halls, access roads, and parking",
+    "src": "assets/img/gallery/aerial-expo-grounds.webp",
+    "width": 1080,
+    "height": 720,
+    "home": false
+  },
+  {
+    "id": "twilight-truss-skyline",
+    "type": "image",
+    "category": "Production & Venues",
+    "title": "Twilight Pavilion Truss Skyline",
+    "alt": "Steel truss framing and peaked exhibition tents silhouetted at dusk",
+    "src": "assets/img/gallery/twilight-truss-skyline.webp",
+    "width": 1440,
+    "height": 649,
+    "home": false
+  },
+  {
+    "id": "hangar-dome-erection",
+    "type": "image",
+    "category": "Production & Venues",
+    "title": "Mega Hangar Structure Build",
+    "alt": "Pre-event engineering and steel frame erection for main exhibition dome",
+    "src": "assets/img/gallery/hangar-dome-erection.webp",
+    "width": 1440,
+    "height": 649,
+    "home": false
+  },
+  {
+    "id": "outdoor-expo-facade",
+    "type": "image",
+    "category": "Production & Venues",
+    "title": "Exhibition Facade at Dusk",
+    "alt": "Illuminated exhibition hall exterior and architectural signage at twilight",
+    "src": "assets/img/gallery/outdoor-expo-facade.webp",
+    "width": 1152,
+    "height": 532,
+    "home": false
+  },
+  {
+    "id": "kiosk-assisted-checkin",
+    "type": "video",
+    "category": "Registration & Tech",
+    "title": "Assisted Kiosk Check-In",
+    "alt": "Host guiding an attendee through self-service kiosk registration",
+    "src": "assets/video/gallery/kiosk-assisted-checkin.mp4",
+    "poster": "assets/img/gallery/posters/kiosk-assisted-checkin.webp",
+    "width": 480,
+    "height": 848,
+    "duration": 3.4,
+    "home": false
+  },
+  {
+    "id": "tent-city-avenue",
+    "type": "image",
+    "category": "Production & Venues",
+    "title": "Pavilion & Tent City Avenue",
+    "alt": "Symmetrical walkway lined with white hospitality pavilions and lighting",
+    "src": "assets/img/gallery/tent-city-avenue.webp",
+    "width": 1152,
+    "height": 864,
+    "home": false
+  },
+  {
+    "id": "red-carpet-hall-build",
+    "type": "image",
+    "category": "Production & Venues",
+    "title": "Pre-Show Hall & Carpet Setup",
+    "alt": "Exhibition hall fit-out with red-carpet central aisle and shell stalls",
+    "src": "assets/img/gallery/red-carpet-hall-build.webp",
+    "width": 1152,
+    "height": 864,
+    "home": false
+  },
+  {
+    "id": "sunset-marquee-pavilions",
+    "type": "image",
+    "category": "Production & Venues",
+    "title": "Illuminated Marquee Pavilions",
+    "alt": "Twin hospitality marquees lit up against a vibrant sunset sky",
+    "src": "assets/img/gallery/sunset-marquee-pavilions.webp",
+    "width": 1280,
+    "height": 720,
+    "home": false
+  },
+  {
+    "id": "cuticon-gujarat-team",
+    "type": "image",
+    "category": "Team & Culture",
+    "title": "Cuticon Gujarat 2023 Team",
+    "alt": "Full registration and event management team at Cuticon Gujarat 2023",
+    "src": "assets/img/gallery/cuticon-gujarat-team.webp",
+    "width": 1440,
+    "height": 1080,
+    "home": false
+  },
+  {
+    "id": "gupex-plenary-hall",
+    "type": "video",
+    "category": "Summits & Events",
+    "title": "GUPEX Plenary & Summit Stage",
+    "alt": "Wide view of delegates seated in the GUPEX conference auditorium",
+    "src": "assets/video/gallery/gupex-plenary-hall.mp4",
+    "poster": "assets/img/gallery/posters/gupex-plenary-hall.webp",
+    "width": 960,
+    "height": 540,
+    "duration": 3.6,
+    "home": false
+  },
+  {
+    "id": "dahej-expo-2022-crew",
+    "type": "image",
+    "category": "Team & Culture",
+    "title": "2nd Dahej Industrial Expo Crew",
+    "alt": "Complete operations and management team at Dahej Industrial Expo",
+    "src": "assets/img/gallery/dahej-expo-2022-crew.webp",
+    "width": 1440,
+    "height": 644,
+    "home": false
+  },
+  {
+    "id": "dairy-conference-crew",
+    "type": "image",
+    "category": "Team & Culture",
+    "title": "49th Dairy Industry Conference Team",
+    "alt": "Uniformed registration and venue operations crew outdoors",
+    "src": "assets/img/gallery/dairy-conference-crew.webp",
+    "width": 1440,
+    "height": 1080,
+    "home": false
+  },
+  {
+    "id": "pre-event-briefing-room",
+    "type": "image",
+    "category": "Team & Culture",
+    "title": "Pre-Event Strategy Briefing",
+    "alt": "Operations leads reviewing floor layouts and deployment plans in office",
+    "src": "assets/img/gallery/pre-event-briefing-room.webp",
+    "width": 1052,
+    "height": 486,
+    "home": false
+  },
+  {
+    "id": "blue-polo-field-squad",
+    "type": "image",
+    "category": "Team & Culture",
+    "title": "On-Ground Field Operations Squad",
+    "alt": "Field coordinators ready for morning venue deployment",
+    "src": "assets/img/gallery/blue-polo-field-squad.webp",
+    "width": 1280,
+    "height": 960,
+    "home": false
+  },
+  {
+    "id": "team-dsr-venue-arrival",
+    "type": "video",
+    "category": "Team & Culture",
+    "title": "TEAM DSR Crew at Event Gate",
+    "alt": "Execution team assembled at the decorated main event entrance",
+    "src": "assets/video/gallery/team-dsr-venue-arrival.mp4",
+    "poster": "assets/img/gallery/posters/team-dsr-venue-arrival.webp",
+    "width": 854,
+    "height": 480,
+    "duration": 6.5,
+    "home": false
+  },
+  {
+    "id": "leadership-site-walk",
+    "type": "image",
+    "category": "Team & Culture",
+    "title": "Executive Site Walkthrough",
+    "alt": "TEAM DSR founders and project leads in formal attire on venue",
+    "src": "assets/img/gallery/leadership-site-walk.webp",
+    "width": 1152,
+    "height": 864,
+    "home": false
+  },
+  {
+    "id": "directors-on-location",
+    "type": "image",
+    "category": "Team & Culture",
+    "title": "Leadership Team On Location",
+    "alt": "Project directors coordinating live event operations",
+    "src": "assets/img/gallery/directors-on-location.webp",
+    "width": 1144,
+    "height": 858,
+    "home": false
+  },
+  {
+    "id": "outdoor-desk-crew",
+    "type": "image",
+    "category": "Team & Culture",
+    "title": "Outdoor Registration & Floor Team",
+    "alt": "Full crew assembled in front of the outdoor registration desk",
+    "src": "assets/img/gallery/outdoor-desk-crew.webp",
+    "width": 1440,
+    "height": 1084,
+    "home": false
+  },
+  {
+    "id": "tent-city-narmada-night",
+    "type": "video",
+    "category": "Production & Venues",
+    "title": "Tent City Narmada Night Illumination",
+    "alt": "Illuminated hospitality grounds and stage at Tent City Narmada",
+    "src": "assets/video/gallery/tent-city-narmada-night.mp4",
+    "poster": "assets/img/gallery/posters/tent-city-narmada-night.webp",
+    "width": 720,
+    "height": 1280,
+    "duration": 8.5,
+    "home": false
+  }
+];
+
+const HOME_ORDER = [
+  "aluminium-bharat-team",
+  "engimach-gandhinagar-crew",
+  "yashobhoomi-iicc-delhi",
+  "world-of-textile-walkthrough",
+  "fabexa-execution-team",
+  "bharat-buildcon-leadership",
+  "evmbox-symposium-counters",
+  "credai-registration-counters",
+  "blue-carpet-registration-bank",
+  "glass-pavilion-helpdesk",
+  "mega-plenary-summit-hall",
+  "vrms-live-badge-printing",
+  "multi-screen-conference-stage",
+  "aerial-exhibition-complex",
+  "expo-red-carpet-aisle",
+  "self-service-kiosk-checkin"
+];
+
+export function getHomeGalleryItems() {
+  const byId = new Map(galleryItems.map((item) => [item.id, item]));
+  return HOME_ORDER.map((id) => byId.get(id)).filter(Boolean);
+}
+
+export function getGalleryItems({ category = "All", type = "all" } = {}) {
+  return galleryItems.filter((item) => {
+    const catOk = category === "All" || item.category === category;
+    const typeOk = type === "all" || item.type === type;
+    return catOk && typeOk;
+  });
+}
